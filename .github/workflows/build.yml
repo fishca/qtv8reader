@@ -166,8 +166,10 @@ jobs:
           cache: pnpm
           cache-dependency-path: plugins/dsh-v8reader/pnpm-lock.yaml
 
+      # Согласие на postinstall esbuild берётся из package.json
+      # (pnpm.onlyBuiltDependencies) — ключа --allow-build в pnpm 10 нет.
       - name: Install
-        run: pnpm install --frozen-lockfile --allow-build=esbuild
+        run: pnpm install --frozen-lockfile
 
       - name: Build the client bundle
         run: pnpm run build
